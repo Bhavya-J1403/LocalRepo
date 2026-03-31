@@ -11,9 +11,14 @@ import Dashboard from "./pages/Dashboard";
 import Feedback from "./pages/Feedback";
 import CarbonDashboard from "./pages/CarbonDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
+import Navbar from "./components/Navbar";
+import Profile from "./pages/Profile";
+
 
 export default function App() {
   return (
+    <>
+    <Navbar/>
     <Routes>
       {/* Public */}
       <Route path="/" element={<LandingPage />} />
@@ -24,23 +29,23 @@ export default function App() {
       <Route
         path="/stations"
         element={
-          
+          <ProtectedRoute>
             <Stations />
-          
+          </ProtectedRoute> 
         }
       />
 
       <Route
-        path="/booking/:id"
+        path="/booking/:stationId"
         element={
-          
+          <ProtectedRoute>
             <SlotBooking />
-          
+          </ProtectedRoute>
         }
       />
 
       <Route
-        path="/payment"
+        path="/payment/:bookingId"
         element={
           <ProtectedRoute>
             <Payment />
@@ -83,6 +88,8 @@ export default function App() {
           </ProtectedRoute>
         }
       />
+      <Route path="/profile" element={<Profile />} />
     </Routes>
+    </>
   );
 }

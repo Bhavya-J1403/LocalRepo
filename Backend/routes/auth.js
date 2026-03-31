@@ -4,9 +4,16 @@ import User from '../models/User.js';
 import jwt from "jsonwebtoken";
 import authMiddleware from '../middleware/authMiddleware.js';
 import Station from '../models/Station.js';
+import { payBooking } from '../controller/paymentController.js';
+import { getProfile } from '../controller/authController.js';
 const router = express.Router();
 const SECRET = "jwt_secret_key";
 
+
+router.get("/check", authMiddleware, (req, res) => {
+  // If the token is valid, authMiddleware sets req.userId
+  res.status(200).json({ message: "Authenticated", userId: req.userId });
+});
 router.get('/',(req,resp)=>{
     resp.send('HEy backend');
 })
@@ -138,7 +145,33 @@ router.post("/booking/:id", async (req, res) => {
 
   res.json({ message: "Booked successfully", booking });
 });
+router.post("/payment/:bookingId", authMiddleware, payBooking);
 
+router.get("/profile", authMiddleware, getProfile);
+router.get("/carbon/dashboard", authMiddleware, async (req, res) => {
+  const bookings = await Booking.find({
+    user: req.userId,
+    paymentStatus: "paid"
+  }).populate("station");
 
+  let totalEnergy = 0;
+  let totalSaved = 0;
+
+  bookings.forEach(b => {
+    const energy = b.station.power * b.duration;
+    totalEnergy += energy;
+
+    const evCO2 = energy * 0.7;
+    const petrolCO2 = energy * 2.3;
+
+    totalSaved += (petrolCO2 - evCO2);
+  });
+
+  res.json({
+    totalEnergy,
+    totalSaved: totalSaved.toFixed(2),
+    bookingsCount: bookings.length
+  });
+});
 
  export default router

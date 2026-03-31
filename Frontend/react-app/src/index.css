@@ -3,153 +3,919 @@ body {
   background-color: #f5f5f5;
 }
 
-.loading {
+/* ===== Page ===== */
+.stations-page {
+  min-height: 100vh;
+  padding: 2.5rem;
+  background: linear-gradient(
+    to bottom right,
+    #ede9fe,
+    #fdf2f8
+  );
+}
+
+/* ===== Title ===== */
+.page-title {
   text-align: center;
-  margin-top: 50px;
-  font-size: 1.2rem;
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  color: #4c1d95;
 }
 
+/* ===== Search ===== */
+.search-bar {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto 2.5rem;
+  padding: 0.75rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  outline: none;
+}
+
+.search-bar:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.25);
+}
+
+/* ===== Grid ===== */
 .stations-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 30px;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
 }
 
+/* ===== Card ===== */
 .station-card {
-  background-color: #ffffff;
-  padding: 20px;
-  width: 280px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  transition: transform 0.2s, box-shadow 0.2s;
+  background: #fff;
+  padding: 1.6rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .station-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
-.station-card h2 {
-  margin-top: 0;
-  color: #4f46e5;
+/* ===== Card Content ===== */
+.station-name {
   font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  color: #6d28d9;
 }
 
 .station-card p {
-  margin: 6px 0;
   font-size: 0.95rem;
-  color: #333;
-}
-.stations-page {
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 0 20px;
-  font-family: Arial, sans-serif;
+  margin-bottom: 0.4rem;
+  color: #374151;
 }
 
-.stations-page h1 {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.search-bar {
+/* ===== Button ===== */
+.book-btn {
   width: 100%;
-  padding: 12px;
-  margin-bottom: 25px;
+  margin-top: 1rem;
+  padding: 0.7rem;
+  border-radius: 999px;
+  border: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: linear-gradient(
+    to right,
+    #7c3aed,
+    #ec4899
+  );
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 20px rgba(124, 58, 237, 0.35);
+}
+
+/* ===== No Results ===== */
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #6b7280;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 640px) {
+  .stations-page {
+    padding: 1.5rem;
+  }
+}
+
+
+/* ===== Background Image + Gradient Overlay ===== */
+.landing-container {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(
+      rgba(124, 58, 237, 0.75),
+      rgba(236, 72, 153, 0.75)
+    ),
+    url("https://images.unsplash.com/photo-1601933470928-c42b6c1b8a8c");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* ===== Glassmorphism Card ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+  padding: 4rem 5rem;
+  border-radius: 2rem;
+  text-align: center;
+  z-index: 10;
+}
+
+/* ===== Title Glow ===== */
+.title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 3rem;
+  text-shadow:
+    0 0 15px rgba(255, 255, 255, 0.7),
+    0 0 35px rgba(236, 72, 153, 0.9),
+    0 0 50px rgba(124, 58, 237, 1);
+}
+
+/* ===== Buttons ===== */
+.btn-group {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.btn {
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 1.5rem;
+  border: none;
+  cursor: pointer;
+  background: white;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Neon Hover Effect */
+.neon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  transform: translateX(-100%);
+}
+
+.neon:hover::before {
+  transform: translateX(100%);
+  transition: transform 0.6s ease;
+}
+
+.neon:hover {
+  box-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+}
+
+/* Button Colors */
+.purple {
+  color: #7c3aed;
+}
+
+.pink {
+  color: #ec4899;
+}
+
+/* ===== Floating Orbs ===== */
+.orb {
+  position: absolute;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.6;
+}
+
+.orb-purple {
+  background: #a78bfa;
+  top: -6rem;
+  left: -6rem;
+}
+
+.orb-pink {
+  background: #f472b6;
+  bottom: -6rem;
+  right: -6rem;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .glass {
+    padding: 3rem 2rem;
+  }
+
+  .title {
+    font-size: 2.5rem;
+  }
+
+  .btn-group {
+    flex-direction: column;
+  }
+}
+/* ===== Subtitle ===== */
+.subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.2rem;
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.6;
+}
+
+/* ===== Features Section ===== */
+.features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 3rem;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  backdrop-filter: blur(10px);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .subtitle {
+    font-size: 1.05rem;
+  }
+}
+/* ===== Page Background ===== */
+.register-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(
+      rgba(124, 58, 237, 0.8),
+      rgba(236, 72, 153, 0.8)
+    ),
+    url("https://images.unsplash.com/photo-1601933470928-c42b6c1b8a8c");
+  background-size: cover;
+  background-position: center;
+}
+
+/* ===== Glass Card ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Card ===== */
+.register-card {
+  width: 360px;
+  padding: 2.8rem;
+  text-align: center;
+  color: #fff;
+}
+
+/* ===== Text ===== */
+.register-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.register-subtitle {
+  font-size: 0.95rem;
+  margin-bottom: 1.8rem;
+  opacity: 0.9;
+}
+
+/* ===== Inputs ===== */
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 0.75rem;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.input:focus {
+  box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.7);
+}
+
+/* ===== Error ===== */
+.error-box {
+  background: rgba(239, 68, 68, 0.9);
+  color: #fff;
+  padding: 0.6rem;
+  border-radius: 0.6rem;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+/* ===== Button ===== */
+.register-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.8rem;
+  border-radius: 1rem;
+  border: none;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #7c3aed;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.register-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.35);
+}
+
+/* ===== Login Link ===== */
+.login-link {
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.login-link span {
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 480px) {
+  .register-card {
+    width: 90%;
+  }
+}
+/* ===== Page Background ===== */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(
+      rgba(124, 58, 237, 0.8),
+      rgba(236, 72, 153, 0.8)
+    ),
+    url("https://images.unsplash.com/photo-1601933470928-c42b6c1b8a8c");
+  background-size: cover;
+  background-position: center;
+}
+
+/* ===== Glass Card ===== */
+.glass {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Card ===== */
+.login-card {
+  width: 360px;
+  padding: 2.8rem;
+  text-align: center;
+  color: #fff;
+}
+
+/* ===== Text ===== */
+.login-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+  font-size: 0.95rem;
+  margin-bottom: 1.8rem;
+  opacity: 0.9;
+}
+
+/* ===== Inputs ===== */
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 0.75rem;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+.input:focus {
+  box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.7);
+}
+
+/* ===== Error ===== */
+.error-box {
+  background: rgba(239, 68, 68, 0.9);
+  color: #fff;
+  padding: 0.6rem;
+  border-radius: 0.6rem;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+/* ===== Button ===== */
+.login-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.8rem;
+  border-radius: 1rem;
+  border: none;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #7c3aed;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.35);
+}
+
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ===== Register Link ===== */
+.register-link {
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.register-link span {
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 480px) {
+  .login-card {
+    width: 90%;
+  }
+}
+/* ===== Navbar ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 64px;
+  background: linear-gradient(
+    to right,
+    #4c1d95,
+    #7c3aed,
+    #ec4899
+  );
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  z-index: 1000;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ===== Logo ===== */
+.navbar-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ===== Links ===== */
+.navbar-links {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Admin Highlight */
+.admin-link {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* ===== Logout Button ===== */
+.logout-btn {
+  padding: 0.4rem 0.9rem;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 1rem;
+  }
+
+  .navbar-links {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 0.8rem 0;
+  }
+}
+/* ===== Page Layout ===== */
+.profile-page {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: "Inter", sans-serif;
+}
+
+.center-text {
+  text-align: center;
+}
+
+/* ===== Profile + Bookings Grid ===== */
+.profile-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Left Column */
+.profile-info {
+  flex: 1;
+  min-width: 300px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+/* Right Column */
+.recent-bookings {
+  flex: 1;
+  min-width: 300px;
+}
+
+/* ===== Info Rows ===== */
+.info-display .info-row {
+  display: flex;
+  justify-content: space-between;
+  background: #f9f9f9;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+/* ===== Inputs ===== */
+.edit-form input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 12px;
   border-radius: 8px;
   border: 1px solid #ccc;
-  font-size: 16px;
 }
 
-.stations-container {
+/* ===== Buttons ===== */
+.btn-group {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.btn-primary {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: #1565c0;
+}
+
+.btn-secondary {
+  background: #eee;
+  color: #333;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-owner {
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-owner:hover {
+  background: #1b5e20;
+}
+
+/* ===== Booking Cards ===== */
+.booking-card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* ===== Owned Stations ===== */
+.owned-stations {
+  margin-top: 30px;
+}
+
+.station-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.station-card {
+  background: #fff;
+  padding: 16px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+/* Container for the whole page */
+.payment-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f3f4f6; /* light gray */
+  padding: 16px;
+}
+
+/* Card for payment info */
+.payment-card {
+  background-color: white;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Title */
+.payment-title {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 24px;
+  color: #1f2937; /* dark gray */
+}
+
+/* Booking info */
+.booking-info {
+  margin-bottom: 24px;
+  line-height: 1.6;
+  color: #374151; /* gray-700 */
+}
+
+.booking-info p {
+  margin: 6px 0;
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 12px 0;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: none;
+}
+
+/* Pay button default */
+.pay-btn {
+  background-color: #16a34a; /* green-600 */
+  color: white;
+}
+
+.pay-btn:hover {
+  background-color: #15803d; /* green-700 */
+}
+
+/* Paid state */
+.pay-btn.paid {
+  background-color: #22c55e; /* green-500 */
+  cursor: not-allowed;
+}
+
+/* Loading state */
+.pay-btn.loading {
+  background-color: #facc15; /* yellow-400 */
+  cursor: wait;
+}
+
+/* Go back button */
+.go-back {
+  background-color: #2563eb; /* blue-600 */
+  color: white;
+}
+
+.go-back:hover {
+  background-color: #1d4ed8; /* blue-700 */
+}
+
+/* No booking message */
+.no-booking-msg {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+  color: #374151; /* gray-700 */
+  text-align: center;
+}
+.carbon-page {
+  padding: 30px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.carbon-page h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.carbon-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 20px;
 }
 
-.station-card {
-  background: #fff;
-  padding: 20px;
+.carbon-card {
+  background: #ffffff;
   border-radius: 12px;
-  box-shadow: 0 0 12px rgba(0,0,0,0.1);
-  transition: transform 0.2s, box-shadow 0.2s;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
 }
 
-.station-card:hover {
+.carbon-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
 }
 
-.station-card h2 {
-  margin-top: 0;
-  color: #4f46e5;
+.carbon-card h3 {
+  margin-bottom: 10px;
+  color: #2f855a;
 }
 
-.station-card p {
-  margin: 5px 0;
-}
-
-.book-btn {
-  margin-top: 10px;
-  padding: 10px;
-  width: 100%;
-  background-color: #4f46e5;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
+.highlight {
+  font-size: 2rem;
   font-weight: bold;
-  transition: background-color 0.2s;
+  color: #22543d;
 }
 
-.book-btn:hover {
-  background-color: #4338ca;
-}
-.slot-container {
-  max-width: 600px;
-  margin: 40px auto;
-  padding: 20px;
-}
-booking-form {
-  background-color: #fff;
-  padding: 20px;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+.carbon-card span {
+  font-size: 0.9rem;
+  color: #666;
 }
 
-.booking-form label {
-  display: block;
-  margin-bottom: 15px;
-  font-weight: bold;
-  font-size: 14px;
-  color: #333;
+.carbon-note {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 1rem;
+  color: #2f855a;
 }
 
-.booking-form input[type="date"],
-.booking-form input[type="time"] {
-  width: 100%;
-  padding: 10px;
-  margin-top: 5px;
-  border-radius: 6px;
+.center {
+  text-align: center;
+  margin-top: 40px;
+}
+.feedback-card {
   border: 1px solid #ccc;
-  font-size: 14px;
-}
-
-.confirm-btn {
-  width: 100%;
-  padding: 12px;
-  background-color: #4f46e5;
-  color: #fff;
-  border: none;
+  padding: 1rem;
   border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
-  margin-top: 20px;
-  transition: 0.3s;
+  max-width: 400px;
+  margin: 1rem auto;
+  text-align: center;
 }
 
-.confirm-btn:hover {
-  background-color: #4338ca;
+.stars {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+.star {
+  color: #ccc;
+  margin: 0 2px;
+}
+
+.star.filled {
+  color: gold;
+}
+
+textarea {
+  width: 100%;
+  min-height: 60px;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+}
+
+button {
+  background: #28a745;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
 }

@@ -6,6 +6,7 @@ export const createBooking = async (req, res) => {
     const { stationId } = req.params;
     const { slotTime, duration } = req.body;
 
+    // ✅ consistent auth check
     if (!req.userId) {
       return res.status(401).json({ message: "User not authenticated" });
     }
@@ -19,16 +20,26 @@ export const createBooking = async (req, res) => {
     }
 
     const booking = await Booking.create({
-      user: req.userId,
+      user: req.userId, // ✅ FIXED
       station: stationId,
       slotTime,
-      duration
+      duration,
+      price: 100,
+      status: "BOOKED",
     });
 
-    res.status(201).json({ success: true, booking });
+    const populatedBooking = await booking.populate("station", "name");
+
+    res.status(201).json({
+      success: true,
+      booking: populatedBooking,
+    });
 
   } catch (error) {
     console.error("BOOKING 500 ERROR:", error);
-    res.status(500).json({ message: "Booking failed", error: error.message });
+    res.status(500).json({
+      message: "Booking failed",
+      error: error.message,
+    });
   }
 };

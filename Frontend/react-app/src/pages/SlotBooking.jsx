@@ -3,7 +3,7 @@ import { useState } from "react";
 import api from "../api/axios";
 
 export default function SlotBooking() {
-  const { id } = useParams();
+  const { stationId } = useParams();
   const nav = useNavigate();
 
   const [date, setDate] = useState("");
@@ -20,22 +20,26 @@ export default function SlotBooking() {
   };
 
   const book = async () => {
+    console.log("inside book function");
     if (!date || !time) {
       return alert("Please select date and time");
     }
+     console.log("stationId:", stationId);
+console.log("slotTime:", `${date} ${time}`);
+console.log("duration:", 1)
 
     try {
-      await api.post(`/booking/${id}`, {
-        date,
-        time,
-        day
+      const res = await api.post(`/booking/${stationId}`, {
+        slotTime:`${date} ${time}`,
+        duration: 1, // assuming 1 hour duration
       });
-
+      const booking = res.data.booking;
       // pass booking info to payment page
-      nav("/payment", {
-        state: { date, time, day }
+      nav(`/payment/${booking._id}`, {
+        state: { bookingId: booking._id, date, time, day }
       });
 
+  
     } catch (err) {
       console.error(err);
       alert("Booking failed");
