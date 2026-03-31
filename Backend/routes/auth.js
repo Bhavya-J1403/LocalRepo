@@ -50,33 +50,40 @@ router.post('/login',async (req,resp)=>{
     const match = await bcrypt.compare(password, user.password);
     if(!match) return resp.status(400).json("Invalid credentials");
 
-    const token = jwt.sign({ id:user._id}, SECRET);
+    const token = jwt.sign({ id:user._id, role:user.role}, SECRET);
 
     resp.cookie("token",token,{
         httpOnly:true,
         secure:false,
         sameSite:"strict"
     });
-    resp.json({ message:"Login successful "});
+    resp.json({ message:"Login successful ", role:user.role , userId:user._id});
 })
 
-router.get('/profile',authMiddleware, async (req,resp)=>{
-    const user = await User.findById(req.userId).select("-password");
-    resp.json(user);
-})
+// router.get('/profile',authMiddleware, async (req,resp)=>{
+//     const user = await User.findById(req.userId).select("-password");
+//     resp.json(user);
+// })
 router.post('/logout',(req,resp)=>{
     resp.clearCookie("token");
     resp.json({ message:"Logged out"});
 });
 router.get("/stations", async (req, res) => {
-  const stations = await Station.find();
+  const stations = await Station.find({isActive: true }) //change
+  .populate("owner", "name email profileImage") // populate owner details
+  .exec();
   res.json(stations);
 });
 
 // 🔐 COOKIE AUTH REQUIRED
 router.post("/stations", authMiddleware, async (req, res) => {
+  if(req.userRole!=="owner"){
+    return res.status(403).json({ message: "Only owners can add stations" });
+  }
   const station = await Station.create({
     ...req.body,
+    owner: req.userId, // associate station with logged-in owner
+    availableSlots: req.body.slots, // initialize available slots
     createdBy: req.userId,
   });
 
@@ -116,35 +123,94 @@ router.delete("/stations/:id", authMiddleware, async (req, res) => {
       return res.status(403).json({ message: "Not allowed" });
     }
 
-    await station.deleteOne();
-    res.json({ message: "Station deleted" });
+    station.status = "inactive";
+    await station.save();
+    res.json({ message: "Station deactivated" });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
 });
-// auth.js
-router.post("/booking/:id", async (req, res) => {
-  const { date, time } = req.body;
-  const station = await Station.findById(req.params.id);
 
-  // Reduce available slots
-  if (station.availableSlots <= 0) {
-    return res.status(400).json({ message: "No slots available" });
+router.post("/booking/:id", authMiddleware, async (req, res) => {
+  try {
+    const { date, time } = req.body;
+
+    // Atomic check + decrease
+    const station = await Station.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        availableSlots: { $gt: 0 }
+      },
+      {
+        $inc: { availableSlots: -1 }
+      },
+      { new: true }
+    );
+
+    if (!station) {
+      return res.status(400).json({ message: "No slots available" });
+    }
+
+    const booking = await Booking.create({
+      station: station._id,
+      slotTime: `${date} ${time}`,
+      duration: 1,
+      price: station.price || 100,
+      paymentStatus: "pending",
+      user: req.userId
+    });
+
+    res.status(201).json({
+      message: "Booked successfully",
+      booking,
+      remainingSlots: station.availableSlots
+    });
+
+  } catch (err) {
+    res.status(500).json({ message: err.message });
   }
-
-  station.availableSlots -= 1;
-  await station.save();
-
-  // Create a booking record
-  const booking = await Booking.create({
-    station: station._id,
-    date,
-    time,
-    user: req.userId, // if auth is used
-  });
-
-  res.json({ message: "Booked successfully", booking });
 });
+router.put("/booking/cancel/:id", authMiddleware, async (req, res) => {
+  try {
+    const booking = await Booking.findById(req.params.id);
+
+    if (!booking || booking.user.toString() !== req.userId) {
+      return res.status(404).json({ message: "Booking not found" });
+    }
+
+    if (booking.status === "cancelled") {
+      return res.status(400).json({ message: "Already cancelled" });
+    }
+
+    booking.status = "cancelled";
+    await booking.save();
+
+    await Station.findByIdAndUpdate(booking.station, {
+      $inc: { availableSlots: 1 }
+    });
+
+    res.json({ message: "Booking cancelled" });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+router.post("/become-owner", authMiddleware, async (req, res) => {
+  try {
+    console.log("UserId:", req.userId); // 👈 debug
+
+    const user = await User.findById(req.userId);
+    if (!user) return res.status(404).json({ message: "User not found" });
+
+    user.role = "owner";
+    await user.save();
+
+    res.json({ message: "Successfully became an owner", user });
+  } catch (err) {
+    console.error("ERROR:", err); // 👈 THIS WILL SHOW ACTUAL ISSUE
+    res.status(500).json({ message: err.message });
+  }
+});
+
 router.post("/payment/:bookingId", authMiddleware, payBooking);
 
 router.get("/profile", authMiddleware, getProfile);

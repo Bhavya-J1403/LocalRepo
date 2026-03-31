@@ -25,6 +25,10 @@ const userSchema = new mongoose.Schema(
       enum: ["user", "owner", "admin"],
       default: "user",
     },
+    profileImage: {
+      type: String, // Cloudinary URL
+      default: "",
+    },
     isVerified: {
       type: Boolean,
       default: false, // for owners

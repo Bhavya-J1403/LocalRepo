@@ -24,14 +24,17 @@ export default function SlotBooking() {
     if (!date || !time) {
       return alert("Please select date and time");
     }
+    const slotDateTime = new Date(`${date}T${time}:00`);
      console.log("stationId:", stationId);
 console.log("slotTime:", `${date} ${time}`);
 console.log("duration:", 1)
 
     try {
+      
       const res = await api.post(`/booking/${stationId}`, {
-        slotTime:`${date} ${time}`,
-        duration: 1, // assuming 1 hour duration
+        slotTime:time,
+        duration: 60,
+        date:date // assuming 1 hour duration
       });
       const booking = res.data.booking;
       // pass booking info to payment page

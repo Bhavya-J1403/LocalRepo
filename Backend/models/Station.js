@@ -58,6 +58,10 @@ const stationSchema = new mongoose.Schema(
         required: true,
       },
     },
+    stationImage: {
+  type: String,
+  required: false,
+},
 
     // Station owner (optional, for future use)
     owner: {
